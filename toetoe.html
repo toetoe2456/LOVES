@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ချစ်မာလား🥺🥹
+</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size:400% 400%;
+    animation: bgMove 8s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+    text-shadow:2px 2px 5px black;
+}
+
+img{
+    width:200px;
+    height:200px;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#noBtn{
+    background:#f44336;
+    color:white;
+}
+
+#msg{
+    margin-top:20px;
+    font-size:22px;
+    color:white;
+    font-weight:bold;
+    text-shadow:2px 2px 5px black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ကျွန်တော်ကိုချစ်မာလားဟင်🥹🥺</h1>
+
+<img id="photo" 
+src="OIP (2).jpg" alt="My Photo">
+
+<div class="buttons">
+    <button id="yesBtn">ချစ်တယ်</button>
+    <button id="noBtn">မချစ်ဘူး</button>
+</div>
+
+<div id="msg"></div>
+
+<script>
+// ချစ်တယ် button
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const msg = document.getElementById("msg");
+const photo = document.getElementById("photo")
+
+// "ချစ်တယ်" နှိပ်ရင်
+yesBtn.addEventListener("click", () => {
+    msg.innerText = "၀မ်းသာလိုက်တာဗျာ 🥰";
+    photo.src="OIP (1).jpg"
+});
+
+// "မချစ်ဘူး" button ကိုပြေးစေမယ်
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton); // ဖုန်းအတွက်
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+
+    noBtn.style.position = "fixed";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+</script>
+
+</body>
+</html>
+
